@@ -74,14 +74,18 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 .hero p.lead { font-size: 1.2rem; color: var(--soft); max-width: 38rem; margin-inline: auto; }
 .hero figure { margin: 2rem auto 0; max-width: 60rem; }
 
-.stores { display: flex; flex-wrap: wrap; gap: 1.4rem 2rem; justify-content: center; margin: 1.6rem 0 1.4rem; padding: 0; list-style: none; }
-.stores li { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-.stores a { display: block; height: 48px; border-radius: 8px; }
+/* Four tiles of one size: a row of four, two by two, or one under another; never three and one. */
+.stores { display: grid; grid-template-columns: minmax(0, 20rem); gap: 1rem; justify-content: center; margin: 1.8rem 0 1.4rem; padding: 0; list-style: none; text-align: center; }
+.stores li { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1rem 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.stores b { font: 600 1.15rem/1.3 var(--serif); }
+.stores a { display: block; height: 44px; border-radius: 8px; }
 /* The stores' own badges, unaltered. Google's picture has its clear space in it: the margin lines it up. */
-.stores img { max-width: none; width: auto; height: 48px; }
-.stores img.play { height: 71.4px; margin: -11.7px; }
-.stores b { display: flex; align-items: center; height: 48px; padding: 0 1rem; border: 1px dashed var(--soft); border-radius: 8px; font-size: 0.95rem; font-weight: 600; }
-.stores span { color: var(--soft); font-size: 0.9rem; }
+.stores img { max-width: none; width: auto; height: 44px; }
+.stores img.play { height: 65.5px; margin: -10.75px; }
+.stores em { display: flex; align-items: center; height: 44px; font-style: normal; font-weight: 600; color: var(--accent); }
+.stores span { color: var(--soft); font-size: 0.88rem; line-height: 1.4; }
+@media (min-width: 34rem) { .stores { grid-template-columns: repeat(2, minmax(0, 16rem)); } }
+@media (min-width: 60rem) { .hero .stores { grid-template-columns: repeat(4, minmax(0, 15rem)); } }
 .small { color: var(--soft); font-size: 0.92rem; }
 
 /* Pictures */
@@ -102,7 +106,9 @@ figcaption { color: var(--soft); font-size: 0.88rem; margin-top: 0.6rem; text-al
 .feature { display: grid; gap: 1.2rem 3rem; align-items: center; padding-block: 2.2rem; border-top: 1px solid var(--line); }
 .feature:first-of-type { border-top: 0; }
 .feature h2 { margin-top: 0; }
-.feature.plain { max-width: 42rem; }
+.feature.plain .stores { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 34rem) { .feature.plain .stores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .feature.plain .stores { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* (each kind of section is laid out its own way, so the page isn't one shape repeated) */
 .feature.tint { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem clamp(1.1rem, 3vw, 2.2rem); margin-block: 1.4rem; }
 .feature.tint + .feature, .feature.tint + .duo, .duo + .feature, .feature + .feature.tint { border-top: 0; }
