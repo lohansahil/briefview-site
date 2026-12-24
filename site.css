@@ -94,6 +94,19 @@ figure { margin: 0; }
 @media (prefers-color-scheme: dark) { .shot { box-shadow: 0 0 0 1px var(--line); } }
 figcaption { color: var(--soft); font-size: 0.88rem; margin-top: 0.6rem; text-align: center; }
 
+/* Home: the video, a picture that opens YouTube (nothing is loaded from there) */
+.video { text-align: center; }
+.video figure { max-width: 50rem; margin-inline: auto; }
+.play-video { display: block; position: relative; border-radius: 14px; }
+.play-video::before, .play-video::after { content: ""; position: absolute; top: 50%; left: 50%; }
+.play-video::before { width: 84px; height: 84px; border-radius: 50%; background: #7a5a1f; border: 3px solid #fff; transform: translate(-50%, -50%); box-shadow: 0 4px 18px rgb(0 0 0 / 0.35); }
+.play-video::after { border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent #fff; transform: translate(-38%, -50%); }
+.play-video:hover::before { background: #5f4516; }
+@media (max-width: 34rem) {
+  .play-video::before { width: 60px; height: 60px; }
+  .play-video::after { border-width: 12px 0 12px 20px; }
+}
+
 /* Home: the five points */
 .points { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); padding: 0; list-style: none; margin: 2.5rem 0; }
 .points li { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
